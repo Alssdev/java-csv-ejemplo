@@ -1,5 +1,10 @@
+package src.daos;
+
 import java.io.IOException;
 import java.util.ArrayList;
+
+import src.lib.ManipuladorArchivos;
+import src.modelos.Mascota;
 
 /**
  * Esta clase traduce entre Mascota y CSV.

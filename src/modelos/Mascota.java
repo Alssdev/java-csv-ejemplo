@@ -1,3 +1,5 @@
+package src.modelos;
+
 import java.time.LocalDate;
 
 public class Mascota {

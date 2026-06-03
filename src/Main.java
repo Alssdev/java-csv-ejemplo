@@ -1,5 +1,11 @@
+package src;
+
 import java.io.IOException;
 import java.util.ArrayList;
+
+import src.daos.MascotaDAO;
+import src.modelos.Mascota;
+
 public class Main {
   public static void main(String[] args) {
     try {
