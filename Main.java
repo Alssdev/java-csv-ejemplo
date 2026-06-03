@@ -1,12 +1,24 @@
-import java.time.LocalDate;
-
+import java.io.IOException;
+import java.util.ArrayList;
 public class Main {
   public static void main(String[] args) {
-    Mascota mascota = new Mascota(1, "Molly", LocalDate.of(2016, 05, 01), "Perro", "Blanco");
+    try {
+      simulacion();
+    } catch (IOException e) {
+      System.out.println("Error :/");
+    }
+  }
 
-    String csv = mascota.toCSV();
+  public static void simulacion () throws IOException {
+    MascotaDAO mascotaDAO = new MascotaDAO("mascotas.csv");
 
-    Mascota molly = Mascota.fromCSV(csv);
-    System.out.println(molly.toCSV());
+    // 1. leear mascotas del archivo .csv
+    ArrayList<Mascota> mascotas = mascotaDAO.cargar();
+
+    // 2. modificar (elimina a la ultima mascota)
+    mascotas.removeLast();
+
+    // 3. guardar archivo .csv
+    mascotaDAO.guardar(mascotas);
   }
 }
