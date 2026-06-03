@@ -1,6 +1,7 @@
 # Ejemplo: Guardar y leer datos en archivos CSV
 
 Este proyecto muestra como leer y escribir objetos en un archivo `.csv` usando Java, organizando el codigo en **capas** segun su responsabilidad.
+<img width="1536" height="1024" alt="ChatGPT Image Jun 3, 2026, 12_20_03 PM" src="https://github.com/user-attachments/assets/b08de291-c0f9-4387-a6a6-8de5dd458e63" />
 
 ## Orden sugerido de lectura
 
