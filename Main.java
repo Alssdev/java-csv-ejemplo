@@ -12,7 +12,7 @@ public class Main {
   public static void simulacion () throws IOException {
     MascotaDAO mascotaDAO = new MascotaDAO("mascotas.csv");
 
-    // 1. leear mascotas del archivo .csv
+    // 1. leer mascotas del archivo .csv
     ArrayList<Mascota> mascotas = mascotaDAO.cargar();
 
     // 2. modificar (elimina a la ultima mascota)

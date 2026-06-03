@@ -7,8 +7,14 @@ import java.util.List;
 // Referencia https://www.datacamp.com/es/doc/java/read-files
 
 /**
+ * Esta clase SOLO sabe de strings y archivos.
+ * No sabe nada de Mascotas ni de CSV. Su unica responsabilidad es leer
+ * y escribir lineas de texto en un archivo.
+ */
+
+/**
  * Que es `throws IOException`?
- * 
+ *
  * Significa que el metodo no maneja la exception IOException. Sin esto, habria que usar try/catch aqui.
  * Es mejor usar try/catch en un nivel mas alto del programa.
  */

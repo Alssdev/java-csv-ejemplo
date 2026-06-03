@@ -37,7 +37,7 @@ public class Mascota {
     String[] data = {
       String.valueOf(id),
       nombre,
-      String.valueOf(fechaNacimiento.toString()),
+      fechaNacimiento.toString(),
       especie,
       color
     };

@@ -1,6 +1,15 @@
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Esta clase traduce entre Mascota y CSV.
+ * Usa ManipuladorArchivos para leer/escribir el archivo, y se encarga de
+ * convertir cada linea de texto en un objeto Mascota (y viceversa).
+ *
+ * DAO = Data Access Object. Es un patron comun para separar la logica
+ * de acceso a datos del resto del programa.
+ */
+
 public class MascotaDAO {
   private String csvFilename;
 
@@ -12,7 +21,7 @@ public class MascotaDAO {
     // cada linea viene de la forma "1,Luna,2020-03-15,perro,marron"
     ArrayList<String> lineas = ManipuladorArchivos.leer(csvFilename);
 
-    // leear cada linea
+    // leer cada linea
     ArrayList<Mascota> mascotas = new ArrayList<Mascota>();
     for (String linea : lineas) {
       mascotas.add(Mascota.fromCSV(linea));
