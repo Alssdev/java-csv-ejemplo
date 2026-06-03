@@ -5,12 +5,25 @@ Este proyecto muestra como leer y escribir objetos en un archivo `.csv` usando J
 
 ## Orden sugerido de lectura
 
-1. `Mascota.java`
-2. `ManipuladorArchivos.java`
-3. `MascotaDAO.java`
-4. `Main.java`
+1. `src/modelos/Mascota.java`
+2. `src/lib/ManipuladorArchivos.java`
+3. `src/daos/MascotaDAO.java`
+4. `src/Main.java`
 
 ## Estructura del proyecto
+
+```
+src/
+├── Main.java                    (la aplicacion)
+├── modelos/
+│   └── Mascota.java             (modelo de dominio)
+├── daos/
+│   └── MascotaDAO.java          (acceso a datos)
+└── lib/
+    └── ManipuladorArchivos.java (acceso a archivos)
+```
+
+Cada carpeta agrupa las clases segun su responsabilidad (capa). El flujo de uso es:
 
 ```
 Main  ──►  MascotaDAO  ──►  ManipuladorArchivos  ──►  archivo .csv
@@ -66,11 +79,11 @@ Imagina que mezclamos todo en una sola clase `Main` que abre el archivo, parsea 
 
 Supongamos que queremos guardar tambien alumnos en `alumnos.csv`. Gracias a las capas, **NO** hay que tocar lo que ya existe. Solo agregamos:
 
-### Paso 1: crear `Alumno.java` (modelo)
+### Paso 1: crear `src/modelos/Alumno.java` (modelo)
 Igual que `Mascota`, pero con los campos del alumno (ej: `id`, `nombre`, `curso`, `email`).
 Con sus metodos `toCSV()` y `fromCSV()`.
 
-### Paso 2: crear `AlumnoDAO.java` (acceso a datos)
+### Paso 2: crear `src/daos/AlumnoDAO.java` (acceso a datos)
 Igual que `MascotaDAO`, pero trabajando con `Alumno`:
 ```java
 public class AlumnoDAO {
@@ -100,8 +113,8 @@ alumnoDAO.guardar(alumnos);
 ## Como ejecutar
 
 ```bash
-javac *.java
-java Main
+javac src/Main.java
+java src/Main
 ```
 
 Luego revisa el contenido de `mascotas.csv` para ver el cambio.
